@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Stopwatch - Web Development</title>
+
+    <!-- ===== CSS ===== -->
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e, #c77dff, #845ec2);
+            background-size: 400% 400%;
+            animation: bgMove 8s ease infinite;
+        }
+
+        @keyframes bgMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(12px);
+            padding: 35px 45px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+            color: white;
+            min-width: 320px;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+            letter-spacing: 3px;
+            font-weight: 600;
+        }
+
+        #display {
+            font-size: 2.8rem;
+            margin-bottom: 30px;
+            font-weight: bold;
+            text-shadow: 0 0 15px rgba(255,255,255,0.6);
+        }
+
+        button {
+            padding: 12px 22px;
+            margin: 6px;
+            border: none;
+            border-radius: 30px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: white;
+        }
+
+        .start {
+            background: linear-gradient(135deg, #ff5edf, #ff8fe5);
+        }
+
+        .stop {
+            background: linear-gradient(135deg, #ff416c, #ff4b2b);
+        }
+
+        .reset {
+            background: linear-gradient(135deg, #6a11cb, #2575fc);
+        }
+
+        button:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Stopwatch</h1>
+
+        <div id="display">00:00:00:000</div>
+
+        <button class="start" onclick="start()">Start</button>
+        <button class="stop" onclick="stop()">Stop</button>
+        <button class="reset" onclick="reset()">Reset</button>
+    </div>
+
+    <!-- ===== JavaScript ===== -->
+    <script>
+        let timer = null;
+        let milliseconds = 0, seconds = 0, minutes = 0, hours = 0;
+
+        function start() {
+            if (timer !== null) return;
+
+            timer = setInterval(() => {
+                milliseconds += 10;
+
+                if (milliseconds === 1000) {
+                    milliseconds = 0;
+                    seconds++;
+                }
+                if (seconds === 60) {
+                    seconds = 0;
+                    minutes++;
+                }
+                if (minutes === 60) {
+                    minutes = 0;
+                    hours++;
+                }
+
+                document.getElementById("display").innerHTML =
+                    `${format(hours)}:${format(minutes)}:${format(seconds)}:${formatMs(milliseconds)}`;
+            }, 10);
+        }
+
+        function stop() {
+            clearInterval(timer);
+            timer = null;
+        }
+
+        function reset() {
+            stop();
+            milliseconds = seconds = minutes = hours = 0;
+            document.getElementById("display").innerHTML = "00:00:00:000";
+        }
+
+        function format(value) {
+            return value < 10 ? "0" + value : value;
+        }
+
+        function formatMs(value) {
+            if (value < 10) return "00" + value;
+            if (value < 100) return "0" + value;
+            return value;
+        }
+    </script>
+
+</body>
+</html>
